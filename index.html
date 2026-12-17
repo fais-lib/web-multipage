@@ -1,34 +1,53 @@
+<!-- Mendeklarasikan bahwa dokumen ini menggunakan standar HTML5 -->
 <!DOCTYPE html>
+<!-- Tag pembuka HTML dengan atribut bahasa Indonesia -->
 <html lang="id">
+
 <head>
+    <!-- Mengatur pengkodean karakter agar simbol dan huruf tampil normal -->
     <meta charset="UTF-8">
+    <!-- Mengatur skala tampilan agar responsif di layar HP maupun laptop -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Judul yang muncul di tab browser -->
     <title>Beranda - WebKu</title>
+    <!-- Menghubungkan file HTML ini dengan file desain CSS eksternal -->
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
+    <!-- Bagian Navigasi Atas (Navbar) -->
     <nav class="navbar">
+        <!-- Logo atau nama website di sisi kiri -->
         <div class="logo">WebKu</div>
+        
+        <!-- Daftar menu navigasi (menggunakan unordered list) -->
         <ul class="nav-links" id="navLinks">
+            <!-- Class "active" menandakan halaman yang sedang dibuka saat ini -->
             <li><a href="index.html" class="active">Beranda</a></li>
             <li><a href="tentang.html">Tentang</a></li>
             <li><a href="layanan.html">Layanan</a></li>
             <li><a href="kontak.html">Kontak</a></li>
         </ul>
+
+        <!-- Tombol hamburger (garis tiga) yang hanya muncul di layar HP -->
         <div class="menu-toggle" id="menuToggle">☰</div>
     </nav>
 
+    <!-- Konten Utama Halaman (Hero Section) -->
     <main class="hero">
         <h1>Selamat Datang di Website Multi-Halaman</h1>
         <p>Setiap menu di atas membuka file HTML yang terpisah namun tetap rapi dengan satu desain CSS.</p>
+        <!-- Tautan yang didesain menyerupai tombol menggunakan class "btn" -->
         <a href="tentang.html" class="btn">Kenali Lebih Lanjut</a>
     </main>
 
+    <!-- Bagian Kaki Halaman (Footer) -->
     <footer>
         <p>&copy; 2026 WebKu. Latihan Web Multi-Halaman.</p>
     </footer>
 
+    <!-- Menghubungkan file JavaScript di bagian akhir body agar HTML dimuat lebih dulu -->
     <script src="script.js"></script>
 </body>
 </html>

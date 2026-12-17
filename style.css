@@ -1,6 +1,8 @@
+/* Tanda bintang (*) menyeleksi SEMUA elemen HTML untuk mereset jarak bawaan browser */
 * {
     margin: 0;
     padding: 0;
+    /* Memastikan padding dan border tidak menambah lebar total elemen */
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
@@ -8,24 +10,30 @@
 body {
     color: #333;
     line-height: 1.6;
+    /* Mengubah body menjadi wadah Flexbox vertikal agar footer selalu di bawah */
     display: flex;
     flex-direction: column;
+    /* Tinggi minimal body setara 100% tinggi layar browser */
     min-height: 100vh;
 }
 
 main {
+    /* Mengisi ruang kosong yang tersisa sehingga mendorong footer ke dasar layar */
     flex: 1;
 }
 
-/* Navbar */
+/* --- STYLING NAVBAR --- */
 .navbar {
+    /* Mengatur logo (kiri) dan menu (kanan) agar sejajar horizontal */
     display: flex;
     justify-content: space-between;
     align-items: center;
     background-color: #1e293b;
     padding: 1rem 5%;
+    /* Membuat navbar tetap menempel di atas saat halaman di-scroll */
     position: sticky;
     top: 0;
+    /* Memastikan navbar selalu berada di lapisan paling depan */
     z-index: 1000;
 }
 
@@ -36,18 +44,24 @@ main {
 }
 
 .nav-links {
+    /* Menghilangkan titik bullet bawaan tag <ul> */
     list-style: none;
+    /* Menyusun item menu ke samping */
     display: flex;
+    /* Memberi jarak antar menu */
     gap: 1.5rem;
 }
 
 .nav-links a {
     color: #cbd5e1;
+    /* Menghilangkan garis bawah bawaan tag <a> */
     text-decoration: none;
     font-weight: 500;
+    /* Animasi perubahan warna halus selama 0.3 detik */
     transition: color 0.3s;
 }
 
+/* Efek saat kursor diarahkan ke link (:hover) atau saat link memiliki class .active */
 .nav-links a:hover,
 .nav-links a.active {
     color: #38bdf8;
@@ -56,14 +70,16 @@ main {
 }
 
 .menu-toggle {
+    /* Disembunyikan di layar komputer/laptop */
     display: none;
     color: #fff;
     font-size: 1.8rem;
     cursor: pointer;
 }
 
-/* Hero Section */
+/* --- STYLING HERO SECTION (BERANDA) --- */
 .hero {
+    /* Latar belakang gradasi warna biru gelap */
     background: linear-gradient(135deg, #0f172a, #1e293b);
     color: #fff;
     text-align: center;
@@ -85,6 +101,7 @@ main {
     color: #cbd5e1;
 }
 
+/* Desain Tombol Umum */
 .btn {
     display: inline-block;
     background-color: #0284c7;
@@ -102,7 +119,7 @@ main {
     background-color: #0369a1;
 }
 
-/* Section Halaman Lain */
+/* --- STYLING KONTEN HALAMAN DALAM --- */
 .section {
     padding: 4rem 5%;
     text-align: center;
@@ -119,12 +136,13 @@ main {
     margin: 0 auto;
 }
 
-/* Card Layanan */
+/* --- STYLING KARTU LAYANAN --- */
 .card-container {
     display: flex;
     justify-content: center;
     gap: 1.5rem;
     margin-top: 2rem;
+    /* Jika layar menyempit, kartu otomatis turun ke baris baru */
     flex-wrap: wrap;
 }
 
@@ -132,6 +150,7 @@ main {
     background: #fff;
     padding: 1.5rem;
     border-radius: 8px;
+    /* Bayangan tipis di bawah kartu */
     box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
     width: 300px;
     border: 1px solid #e2e8f0;
@@ -142,10 +161,11 @@ main {
     color: #0284c7;
 }
 
-/* Form Kontak */
+/* --- STYLING FORM KONTAK --- */
 .contact-form {
     max-width: 500px;
     margin: 1.5rem auto 0;
+    /* Menyusun input form ke bawah */
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -165,7 +185,7 @@ main {
     color: #16a34a;
 }
 
-/* Footer */
+/* --- STYLING FOOTER --- */
 footer {
     background-color: #0f172a;
     color: #94a3b8;
@@ -174,12 +194,14 @@ footer {
     font-size: 0.9rem;
 }
 
-/* Responsif HP */
+/* --- MEDIA QUERY: ATURAN KHUSUS LAYAR HP (LEBAR MAKSIMAL 768px) --- */
 @media (max-width: 768px) {
+    /* Menampilkan tombol garis tiga */
     .menu-toggle {
         display: block;
     }
 
+    /* Menyembunyikan daftar menu horizontal dan mengubahnya jadi dropdown vertikal */
     .nav-links {
         display: none;
         flex-direction: column;
@@ -192,6 +214,7 @@ footer {
         text-align: center;
     }
 
+    /* Class .show ini akan ditambahkan/dihapus oleh JavaScript saat tombol diklik */
     .nav-links.show {
         display: flex;
     }
